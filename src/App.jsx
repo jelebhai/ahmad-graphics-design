@@ -3,11 +3,16 @@
 
 import { useState, useEffect } from 'react'
 import './App.css'
+import { FaFacebookF, FaWhatsapp, FaEnvelope } from 'react-icons/fa'
 import jubairPhoto from './assets/jubair.jpg'
 import logo from './assets/logo.png'
 import logoDesign from './assets/portfolio/logo-design.jpg'
 import posterDesign from './assets/portfolio/poster-design.jpg'
 import bannerDesign from './assets/portfolio/banner-design-white.png'
+import photoshopLogo from './assets/photoshop.png'
+import illustratorLogo from './assets/illustrator.png'
+import canvaLogo from './assets/canva.png'
+
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null)
@@ -21,7 +26,19 @@ useEffect(() => {
     posterDesign,
     bannerDesign
   ]
+const [showBackToTop, setShowBackToTop] = useState(false)
 
+useEffect(() => {
+  const handleScroll = () => {
+    setShowBackToTop(window.scrollY > 300)
+  }
+
+  window.addEventListener('scroll', handleScroll)
+
+  return () => {
+    window.removeEventListener('scroll', handleScroll)
+  }
+}, [])
   // Portfolio and Services animation
   useEffect(() => {
     const sections = [
@@ -562,9 +579,15 @@ useEffect(() => {
 
 
       
+
+
+
 {/* ABOUT */}
 <section id="about" className="about-section">
-  <span>{language === 'en' ? 'ABOUT ME' : 'আমার সম্পর্কে'}</span>
+
+  <span>
+    {language === 'en' ? 'ABOUT ME' : 'আমার সম্পর্কে'}
+  </span>
 
   <h2>
     {language === 'en'
@@ -577,39 +600,220 @@ useEffect(() => {
       ? "I'm Jubair Ahmad, a graphic designer passionate about creating clean, creative and meaningful visual designs."
       : 'আমি জুবায়ের আহমদ, একজন গ্রাফিক ডিজাইনার। সুন্দর, সৃজনশীল ও অর্থবহ ভিজ্যুয়াল ডিজাইন তৈরি করতে ভালোবাসি।'}
   </p>
+
+  {/* DESIGN EXPERTISE */}
+  <div className="about-details">
+    <h3>
+      {language === 'en' ? 'What I Do' : 'আমি যেসব কাজ করি'}
+    </h3>
+
+    <p>
+      {language === 'en'
+        ? 'I work on logo design, branding, posters, banners and various creative visual designs. I always try to make every design attractive, meaningful and visually balanced.'
+        : 'আমি লোগো ডিজাইন, ব্র্যান্ডিং, পোস্টার, ব্যানারসহ বিভিন্ন ধরনের সৃজনশীল ডিজাইন নিয়ে কাজ করি। প্রতিটি ডিজাইনকে আকর্ষণীয়, অর্থবহ ও সুন্দরভাবে উপস্থাপন করার চেষ্টা করি।'}
+    </p>
+  </div>
+
+ 
+{/* DESIGN SOFTWARE */}
+<div className="about-tools">
+  <h3>
+    {language === 'en' ? 'Tools I Use' : 'যেসব সফটওয়্যার ব্যবহার করি'}
+  </h3>
+
+  <div className="about-tools-grid">
+
+    <div className="about-tool-card">
+      <div className="about-tool-icon photoshop-icon">
+  <img src={photoshopLogo} alt="Adobe Photoshop" />
+</div>
+      <h4>Adobe Photoshop</h4>
+      <p>Photo Editing & Creative Design</p>
+    </div>
+
+    <div className="about-tool-card">
+     <div className="about-tool-icon illustrator-icon">
+  <img src={illustratorLogo} alt="Adobe Illustrator" />
+</div>
+      <h4>Adobe Illustrator</h4>
+      <p>Logo & Vector Design</p>
+    </div>
+
+    <div className="about-tool-card">
+      <div className="about-tool-icon canva-icon">
+  <img src={canvaLogo} alt="Canva" />
+</div>
+      <h4>Canva</h4>
+      <p>Social Media & Promotional Design</p>
+    </div>
+
+  </div>
+</div>
+
+  {/* CREATIVE APPROACH */}
+  <div className="about-approach">
+    <h3>
+      {language === 'en' ? 'My Creative Approach' : 'আমার কাজের ধরন'}
+    </h3>
+
+    <p>
+      {language === 'en'
+        ? 'For me, design is more than making something look beautiful. It is about presenting an idea in the right way. I focus on creativity, balanced colors and clean visual presentation in every project.'
+        : 'আমার কাছে ডিজাইন শুধু সুন্দর কিছু তৈরি করা নয়; বরং একটি ধারণাকে সঠিকভাবে উপস্থাপন করা। প্রতিটি কাজে সৃজনশীলতা, রঙের সুন্দর সমন্বয় এবং পরিচ্ছন্ন ডিজাইনের প্রতি গুরুত্ব দিই।'}
+    </p>
+  </div>
+
 </section>
+
+  
+
+
 
 {/* CONTACT */}
 <section id="contact" className="contact-section">
-  <span>
-    {language === 'en' ? "LET'S WORK TOGETHER" : 'চলুন একসাথে কাজ করি'}
-  </span>
 
-  <h2>
-    {language === 'en' ? 'Have a project in mind?' : 'আপনার কি কোনো প্রজেক্ট আছে?'}
-  </h2>
+  <div className="contact-split-layout">
 
-  <p>
-    {language === 'en'
-      ? "Let's create something amazing together."
-      : 'চলুন একসাথে দারুণ কিছু তৈরি করি।'}
-  </p>
+    {/* LEFT SIDE */}
+    <div className="contact-intro">
+      <span>
+        {language === 'en' ? 'GET IN TOUCH' : 'যোগাযোগ করুন'}
+      </span>
 
-  <a href="mailto:">
-    {language === 'en' ? 'Get In Touch' : 'যোগাযোগ করুন'} ↗
+      <h2>
+        {language === 'en'
+          ? <>Let's create<br />something great.</>
+          : <>চলুন একসাথে<br />দারুণ কিছু তৈরি করি।</>}
+      </h2>
+
+      <p>
+        {language === 'en'
+          ? "Have a project in mind? I'd love to hear about it. Feel free to reach out anytime."
+          : 'আপনার কোনো ডিজাইন প্রজেক্ট আছে? আপনার আইডিয়া নিয়ে কথা বলতে আমি আগ্রহী। যেকোনো সময় যোগাযোগ করতে পারেন।'}
+      </p>
+
+      <div className="contact-intro-bottom">
+        <span className="contact-dot"></span>
+        {language === 'en' ? 'Available for creative projects' : 'নতুন প্রজেক্টের জন্য যোগাযোগ করতে পারেন'}
+      </div>
+    </div>
+
+    {/* RIGHT SIDE */}
+    
+<div className="contact-links">
+
+  <a
+    href="https://www.facebook.com/ahmad.jubair2006"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="contact-link"
+  >
+    <div className="contact-link-icon facebook-icon">
+      <FaFacebookF />
+    </div>
+    <div className="contact-link-text">
+      <span className="contact-number">01</span>
+      <h3>Facebook</h3>
+    </div>
+    <span className="contact-action">CLICK HERE ↗</span>
   </a>
+
+  <a
+    href="https://wa.me/8801580673611"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="contact-link"
+  >
+    <div className="contact-link-icon whatsapp-icon">
+      <FaWhatsapp />
+    </div>
+    <div className="contact-link-text">
+      <span className="contact-number">02</span>
+      <h3>WhatsApp</h3>
+    </div>
+    <span className="contact-action">MESSAGE NOW ↗</span>
+  </a>
+
+  <a
+    href="mailto:www.ahmadjubair@gmail.com"
+    className="contact-link"
+  >
+    <div className="contact-link-icon email-icon">
+      <FaEnvelope />
+    </div>
+    <div className="contact-link-text">
+      <span className="contact-number">03</span>
+      <h3>Email</h3>
+    </div>
+    <span className="contact-action">SEND EMAIL ↗</span>
+  </a>
+
+</div>
+
+  </div>
+
 </section>
+
+
+
 
 {/* FOOTER */}
 <footer className="footer">
-  <div className="footer-brand">AHMAD GRAPHICS DESIGN</div>
 
-  <p>
-    © {new Date().getFullYear()} Ahmad Graphics Design.
-    {language === 'en' ? ' All rights reserved.' : ' সর্বস্বত্ব সংরক্ষিত।'}
-  </p>
+  <div className="footer-main">
+
+    <div className="footer-brand-area">
+      <div className="footer-brand">
+  <img src={logo} alt="Ahmad Graphics Design Logo" />
+  <span>AHMAD GRAPHICS DESIGN</span>
+</div>
+
+      <p>
+        {language === 'en'
+          ? 'Creative designs that turn ideas into visual experiences.'
+          : 'সৃজনশীল ডিজাইনের মাধ্যমে আপনার ভাবনাকে দিই নতুন রূপ।'}
+      </p>
+    </div>
+
+    <div className="footer-nav">
+      <h3>{language === 'en' ? 'Quick Links' : 'গুরুত্বপূর্ণ লিংক'}</h3>
+
+      <a href="#home">{language === 'en' ? 'Home' : 'হোম'}</a>
+      <a href="#about">{language === 'en' ? 'About' : 'আমার সম্পর্কে'}</a>
+      <a href="#services">{language === 'en' ? 'Services' : 'সেবাসমূহ'}</a>
+      <a href="#portfolio">{language === 'en' ? 'Portfolio' : 'পোর্টফোলিও'}</a>
+      <a href="#contact">{language === 'en' ? 'Contact' : 'যোগাযোগ'}</a>
+    </div>
+
+  </div>
+
+  <div className="footer-bottom">
+    <p>
+      © {new Date().getFullYear()} Ahmad Graphics Design.
+      {language === 'en' ? ' All rights reserved.' : ' সর্বস্বত্ব সংরক্ষিত।'}
+    </p>
+
+    <span>
+      {language === 'en' ? 'Designed with creativity' : 'সৃজনশীলতায় তৈরি'} <b>♥</b>
+    </span>
+  </div>
+
 </footer>
 
+{showBackToTop && (
+  <button
+    className="back-to-top"
+    onClick={() => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      })
+    }}
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
+)}
 
     </div>
   )
