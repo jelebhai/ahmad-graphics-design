@@ -54,7 +54,7 @@ const [selectedSubcategory, setSelectedSubcategory] = useState(null)
 const [selectedCategoryId, setSelectedCategoryId] = useState(null)
 const [selectedFolder, setSelectedFolder] = useState(null)
 const [language, setLanguage] = useState('en')
-
+const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -80,56 +80,58 @@ const [language, setLanguage] = useState('en')
     }
   }, [])
 
-  // Portfolio and Services animation
-  useEffect(() => {
-    const sections = [
-      {
-        selector: '.portfolio-section',
-        cardSelector: '.portfolio-card'
+  
+// Portfolio and Services animation
+useEffect(() => {
+  const sections = [
+    {
+      selector: '.portfolio-section',
+      cardSelector: '.portfolio-card'
+    },
+    {
+      selector: '.services-section',
+      cardSelector: '.service-card'
+    }
+  ]
+
+  const observers = []
+
+  sections.forEach(({ selector, cardSelector }) => {
+    const section = document.querySelector(selector)
+
+    if (!section) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const cards = section.querySelectorAll(cardSelector)
+
+        if (entry.isIntersecting) {
+          cards.forEach((card) => card.classList.remove('show'))
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              cards.forEach((card) => card.classList.add('show'))
+            })
+          })
+        } else {
+          cards.forEach((card) => card.classList.remove('show'))
+        }
       },
       {
-        selector: '.services-section',
-        cardSelector: '.service-card'
+        threshold: 0.15,
+        rootMargin: '0px 0px -5% 0px'
       }
-    ]
+    )
 
-    const observers = []
+    observer.observe(section)
+    observers.push(observer)
+  })
 
-    sections.forEach(({ selector, cardSelector }) => {
-      const section = document.querySelector(selector)
+  return () => {
+    observers.forEach((observer) => observer.disconnect())
+  }
+}, [])
 
-      if (!section) return
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          const cards = section.querySelectorAll(cardSelector)
-
-          if (entry.isIntersecting) {
-            cards.forEach((card) => card.classList.remove('show'))
-
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                cards.forEach((card) => card.classList.add('show'))
-              })
-            })
-          } else {
-            cards.forEach((card) => card.classList.remove('show'))
-          }
-        },
-        {
-          threshold: 0.5,
-          rootMargin: '0px 0px -15% 0px'
-        }
-      )
-
-      observer.observe(section)
-      observers.push(observer)
-    })
-
-    return () => {
-      observers.forEach((observer) => observer.disconnect())
-    }
-  }, [])
 // CURRENT SELECTED SUBCATEGORY IMAGES
   const selectedImages = selectedFolder
     ? getImagesForFolder(selectedFolder)
@@ -175,26 +177,35 @@ useEffect(() => {
     <div className="website">
 
       
+
 {/* HEADER */}
 <header className="navbar">
   <a href="#home" className="brand-logo">
     <img src={logo} alt="Ahmad Graphics Design Logo" />
   </a>
 
-  <nav className="nav-links">
-    <a href="#home" className="active">
+  <button
+    className="mobile-menu-toggle"
+    onClick={() => setMenuOpen(!menuOpen)}
+    aria-label="Toggle Menu"
+  >
+    {menuOpen ? '×' : '☰'}
+  </button>
+
+  <nav className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
+    <a href="#home" className="active" onClick={() => setMenuOpen(false)}>
       {language === 'en' ? 'Home' : 'হোম'}
     </a>
-    <a href="#services">
+    <a href="#services" onClick={() => setMenuOpen(false)}>
       {language === 'en' ? 'Services' : 'সার্ভিস'}
     </a>
-    <a href="#portfolio">
+    <a href="#portfolio" onClick={() => setMenuOpen(false)}>
       {language === 'en' ? 'Portfolio' : 'পোর্টফোলিও'}
     </a>
-    <a href="#about">
+    <a href="#about" onClick={() => setMenuOpen(false)}>
       {language === 'en' ? 'About Me' : 'আমার সম্পর্কে'}
     </a>
-    <a href="#contact">
+    <a href="#contact" onClick={() => setMenuOpen(false)}>
       {language === 'en' ? 'Contact' : 'যোগাযোগ'}
     </a>
   </nav>
@@ -221,6 +232,7 @@ useEffect(() => {
     </a>
   </div>
 </header>
+
 
       
 {/* HERO SECTION */}
@@ -524,6 +536,7 @@ useEffect(() => {
         
 items: [
   ['Poster Design', 'পোস্টার ডিজাইন', 'poster'],
+  ['Mahfil Poster Design', 'মাহফিল পোস্টার ডিজাইন', 'mahfil-poster'],
   ['Election Poster Design', 'নির্বাচনি পোস্টার ডিজাইন', 'election-poster'],
   ['Leaflet Design', 'লিফলেট ডিজাইন', 'leaflet'],
   ['Photocard Design', 'ফটোকার্ড ডিজাইন', 'photocard']
