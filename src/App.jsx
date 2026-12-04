@@ -5,40 +5,81 @@ import { useState, useEffect } from 'react'
 import './App.css'
 import { FaFacebookF, FaWhatsapp, FaEnvelope } from 'react-icons/fa'
 import jubairPhoto from './assets/jubair.jpg'
-import logo from './assets/logo.png'
+import logo from './assets/new-logo.png'
 import logoDesign from './assets/portfolio/logo-design.jpg'
 import posterDesign from './assets/portfolio/poster-design.jpg'
 import bannerDesign from './assets/portfolio/banner-design-white.png'
 import photoshopLogo from './assets/photoshop.png'
 import illustratorLogo from './assets/illustrator.png'
 import canvaLogo from './assets/canva.png'
+import cricketDesign from './assets/portfolio/cricket.jpg'
+import posterCategory from './assets/portfolio/poster.jpg'
+import bannerCategory from './assets/portfolio/banner.jpg'
+import brandingCategory from './assets/portfolio/branding.jpg'
+import printCategory from './assets/portfolio/print.jpg'
+import documentCategory from './assets/portfolio/document.jpg'
+// CRICKET DESIGNS AUTO LOAD
+const cricketImages = Object.entries(
+  import.meta.glob('./assets/designs/cricket/*', {
+    eager: true,
+    query: '?url',
+    import: 'default'
+  })
+)
+  .filter(([path]) => /\.(jpg|jpeg|png|webp)$/i.test(path))
+  .map(([, url]) => url)
 
+// ALL SUBCATEGORY DESIGNS AUTO LOAD
+const allDesignImages = import.meta.glob(
+  './assets/designs/**/*.{jpg,jpeg,png,webp}',
+  {
+    eager: true,
+    query: '?url',
+    import: 'default'
+  }
+)
+
+// GET IMAGES BY FOLDER NAME
+const getImagesForFolder = (folderName) => {
+  return Object.entries(allDesignImages)
+    .filter(([path]) => path.includes(`/designs/${folderName}/`))
+    .map(([, url]) => url)
+}
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null)
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+const [currentImageIndex, setCurrentImageIndex] = useState(0)
+const [openCategory, setOpenCategory] = useState(null)
+const [selectedSubcategory, setSelectedSubcategory] = useState(null)
+const [selectedCategoryId, setSelectedCategoryId] = useState(null)
+const [selectedFolder, setSelectedFolder] = useState(null)
 const [language, setLanguage] = useState('en')
-useEffect(() => {
-  document.documentElement.lang = language
-}, [language])
+
+
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
+
   const portfolioImages = [
     logoDesign,
     posterDesign,
     bannerDesign
   ]
-const [showBackToTop, setShowBackToTop] = useState(false)
 
-useEffect(() => {
-  const handleScroll = () => {
-    setShowBackToTop(window.scrollY > 300)
-  }
+  const [showBackToTop, setShowBackToTop] = useState(false)
 
-  window.addEventListener('scroll', handleScroll)
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 300)
+    }
 
-  return () => {
-    window.removeEventListener('scroll', handleScroll)
-  }
-}, [])
+    window.addEventListener('scroll', handleScroll)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
+
   // Portfolio and Services animation
   useEffect(() => {
     const sections = [
@@ -89,41 +130,44 @@ useEffect(() => {
       observers.forEach((observer) => observer.disconnect())
     }
   }, [])
-
+// CURRENT SELECTED SUBCATEGORY IMAGES
+  const selectedImages = selectedFolder
+    ? getImagesForFolder(selectedFolder)
+    : []
   // Lightbox keyboard controls
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (!selectedImage) return
+useEffect(() => {
+  const handleKeyDown = (e) => {
+    if (!selectedImage || selectedImages.length === 0) return
 
-      if (e.key === 'ArrowRight') {
-        const newIndex =
-          (currentImageIndex + 1) % portfolioImages.length
+    if (e.key === 'ArrowRight') {
+      const newIndex =
+        (currentImageIndex + 1) % selectedImages.length
 
-        setCurrentImageIndex(newIndex)
-        setSelectedImage(portfolioImages[newIndex])
-      }
-
-      if (e.key === 'ArrowLeft') {
-        const newIndex =
-          (currentImageIndex - 1 + portfolioImages.length) %
-          portfolioImages.length
-
-        setCurrentImageIndex(newIndex)
-        setSelectedImage(portfolioImages[newIndex])
-      }
-
-      if (e.key === 'Escape') {
-        setSelectedImage(null)
-      }
+      setCurrentImageIndex(newIndex)
+      setSelectedImage(selectedImages[newIndex])
     }
 
-    window.addEventListener('keydown', handleKeyDown)
+    if (e.key === 'ArrowLeft') {
+      const newIndex =
+        (currentImageIndex - 1 + selectedImages.length) %
+        selectedImages.length
 
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
+      setCurrentImageIndex(newIndex)
+      setSelectedImage(selectedImages[newIndex])
     }
-  }, [selectedImage, currentImageIndex])
 
+    if (e.key === 'Escape') {
+      setSelectedImage(null)
+    }
+  }
+
+  window.addEventListener('keydown', handleKeyDown)
+
+  return () => {
+    window.removeEventListener('keydown', handleKeyDown)
+  }
+}, [selectedImage, currentImageIndex, selectedImages])
+  
   return (
 
 
@@ -262,7 +306,7 @@ useEffect(() => {
       </div>
     </div>
 
-    <div className="visual-number">01</div>
+    
   </div>
 
 </main>
@@ -428,20 +472,28 @@ useEffect(() => {
       
 
 
+
 {/* PORTFOLIO */}
 <section id="portfolio" className="portfolio-section">
+
   <div className="portfolio-heading">
     <div>
       <span>
-        {language === 'en' ? 'MY CREATIVE SHOWCASE' : 'আমার সৃজনশীল কাজের সংগ্রহ'}
+        {language === 'en'
+          ? 'MY CREATIVE SHOWCASE'
+          : 'আমার সৃজনশীল কাজের সংগ্রহ'}
       </span>
+
       <h2>
-        {language === 'en' ? 'My Recent Works' : 'আমার সাম্প্রতিক কাজ'}
+        {language === 'en'
+          ? 'My Creative Portfolio'
+          : 'আমার ডিজাইন পোর্টফোলিও'}
       </h2>
+
       <p>
         {language === 'en'
-          ? 'A collection of my creative design projects.'
-          : 'আমার সৃজনশীল ডিজাইন প্রজেক্টগুলোর একটি সংগ্রহ।'}
+          ? 'Explore my creative works by category.'
+          : 'বিভিন্ন ক্যাটাগরিতে আমার সৃজনশীল কাজগুলো দেখুন।'}
       </p>
     </div>
 
@@ -452,80 +504,299 @@ useEffect(() => {
 
   <div className="portfolio-grid">
 
-    {/* LOGO DESIGN */}
-    <article className="portfolio-card">
-      <div className="portfolio-image">
-        <img
-          src={logoDesign}
-          alt={language === 'en' ? 'Logo Design' : 'লোগো ডিজাইন'}
-          onClick={() => {
-            setSelectedImage(logoDesign)
-            setCurrentImageIndex(0)
-          }}
-        />
-      </div>
+    {[
+      {
+        id: 'cricket',
+        image: cricketDesign,
+        number: '01',
+        en: 'Sports & Cricket Design',
+        bn: 'স্পোর্টস ও ক্রিকেট ডিজাইন',
+        items: [
+  ['Cricket Design', 'ক্রিকেট ডিজাইন', 'cricket']
+]
+      },
+      {
+        id: 'poster',
+        image: posterCategory,
+        number: '02',
+        en: 'Poster & Promotional Design',
+        bn: 'পোস্টার ও প্রচারণামূলক ডিজাইন',
+        
+items: [
+  ['Poster Design', 'পোস্টার ডিজাইন', 'poster'],
+  ['Election Poster Design', 'নির্বাচনি পোস্টার ডিজাইন', 'election-poster'],
+  ['Leaflet Design', 'লিফলেট ডিজাইন', 'leaflet'],
+  ['Photocard Design', 'ফটোকার্ড ডিজাইন', 'photocard']
+]
 
-      <div className="portfolio-info">
-        <div>
-          <h3>{language === 'en' ? 'Logo Design' : 'লোগো ডিজাইন'}</h3>
-          <p>{language === 'en' ? 'Logo & Branding' : 'লোগো ও ব্র্যান্ডিং'}</p>
+      },
+      {
+        id: 'banner',
+        image: bannerCategory,
+        number: '03',
+        en: 'Banner & Social Media Design',
+        bn: 'ব্যানার ও সোশ্যাল মিডিয়া ডিজাইন',
+        
+items: [
+  ['Banner Design', 'ব্যানার ডিজাইন', 'banner'],
+  ['Facebook Cover Design', 'ফেসবুক কাভার ডিজাইন', 'facebook-cover']
+]
+
+      },
+      {
+        id: 'branding',
+        image: brandingCategory,
+        number: '04',
+        en: 'Branding & Identity Design',
+        bn: 'ব্র্যান্ডিং ও পরিচিতিমূলক ডিজাইন',
+        
+items: [
+  ['Logo Design', 'লোগো ডিজাইন', 'logo'],
+  ['Visiting Card Design', 'ভিজিটিং কার্ড ডিজাইন', 'visiting-card'],
+  ['Label Design', 'লেবেল ডিজাইন', 'label'],
+  ['Cash Memo Design', 'ক্যাশ মেমো ডিজাইন', 'cash-memo']
+]
+
+      },
+      {
+        id: 'print',
+        image: printCategory,
+        number: '05',
+        en: 'Print & Publication Design',
+        bn: 'প্রিন্ট ও প্রকাশনা ডিজাইন',
+        
+items: [
+  ['Book Cover Design', 'বুক কাভার ডিজাইন', 'book-cover'],
+  ['Calendar Design', 'ক্যালেন্ডার ডিজাইন', 'calendar'],
+  ['Envelope Design', 'খাম ডিজাইন', 'envelope'],
+  ['Invitation Card Design', 'দাওয়াত পত্র ডিজাইন', 'invitation-card']
+]
+
+      },
+      {
+        id: 'document',
+        image: documentCategory,
+        number: '06',
+        en: 'Document Design',
+        bn: 'ডকুমেন্ট ডিজাইন',
+        
+items: [
+  ['Question Paper Design', 'প্রশ্নপত্র ডিজাইন', 'question-paper'],
+  ['CV Design', 'সিভি ডিজাইন', 'cv'],
+  ['Biodata Design', 'বায়োডাটা ডিজাইন', 'biodata']
+]
+
+      }
+    ].map((category) => (
+
+      <article className="portfolio-card" key={category.id}>
+
+        <div className="portfolio-image">
+          <img
+            src={category.image}
+            alt={language === 'en' ? category.en : category.bn}
+          />
         </div>
-        <span>01 ↗</span>
-      </div>
-    </article>
 
-    {/* POSTER DESIGN */}
-    <article className="portfolio-card">
-      <div className="portfolio-image">
-        <img
-          src={posterDesign}
-          alt={language === 'en' ? 'Poster Design' : 'পোস্টার ডিজাইন'}
-          onClick={() => {
-            setSelectedImage(posterDesign)
-            setCurrentImageIndex(1)
-          }}
-        />
-      </div>
+        <div className="portfolio-info">
+          <div>
+            <h3>
+              {language === 'en' ? category.en : category.bn}
+            </h3>
 
-      <div className="portfolio-info">
-        <div>
-          <h3>{language === 'en' ? 'Poster Design' : 'পোস্টার ডিজাইন'}</h3>
-          <p>
-            {language === 'en' ? 'Creative Print Design' : 'সৃজনশীল প্রিন্ট ডিজাইন'}
-          </p>
+            <p className="category-count-badge">
+  {category.items.length}{' '}
+  {language === 'en' ? 'Categories' : 'টি সাব-ক্যাটাগরি'}
+</p>
+          </div>
+
+          <span>{category.number} ↗</span>
         </div>
-        <span>02 ↗</span>
-      </div>
-    </article>
 
-    {/* BANNER DESIGN */}
-    <article className="portfolio-card">
-      <div className="portfolio-image">
-        <img
-          src={bannerDesign}
-          alt={language === 'en' ? 'Banner Design' : 'ব্যানার ডিজাইন'}
-          onClick={() => {
-            setSelectedImage(bannerDesign)
-            setCurrentImageIndex(2)
-          }}
-        />
-      </div>
+        <div className="category-dropdown">
 
-      <div className="portfolio-info">
-        <div>
-          <h3>{language === 'en' ? 'Banner Design' : 'ব্যানার ডিজাইন'}</h3>
-          <p>
-            {language === 'en'
-              ? 'Digital & Promotional Design'
-              : 'ডিজিটাল ও প্রচারণামূলক ডিজাইন'}
-          </p>
+          <button
+            type="button"
+            className="category-toggle"
+            onClick={() =>
+              setOpenCategory(
+                openCategory === category.id ? null : category.id
+              )
+            }
+            aria-expanded={openCategory === category.id}
+          >
+            {language === 'en' ? 'Explore Categories' : 'ক্যাটাগরি দেখুন'}
+
+            <span className={openCategory === category.id ? 'rotated' : ''}>
+              ▾
+            </span>
+          </button>
+
+          {openCategory === category.id && (
+            <div className="category-menu">
+
+              {category.items.map((item, index) => (
+                <button
+                  type="button"
+                  className="category-option"
+                  key={index}
+                  onClick={() => {
+  
+setSelectedSubcategory(
+  language === 'en' ? item[0] : item[1]
+)
+setSelectedCategoryId(category.id)
+setSelectedFolder(item[2])
+setOpenCategory(null)
+
+}}
+                >
+                  <span>
+                    {language === 'en' ? item[0] : item[1]}
+                  </span>
+                  <span>↗</span>
+                </button>
+              ))}
+
+            </div>
+          )}
+
         </div>
-        <span>03 ↗</span>
-      </div>
-    </article>
+
+      </article>
+
+    ))}
 
   </div>
 </section>
+{/* PREMIUM MODAL GALLERY */}
+{selectedSubcategory && (
+  <div
+    className="gallery-modal-overlay"
+    onClick={() => {
+      setSelectedSubcategory(null)
+      setSelectedCategoryId(null)
+    }}
+  >
+
+    <div
+      className="gallery-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+
+      {/* DECORATIVE SHAPES */}
+      <div className="gallery-glow gallery-glow-one"></div>
+      <div className="gallery-glow gallery-glow-two"></div>
+
+      {/* GALLERY HEADER */}
+      <div className="gallery-modal-header">
+
+        <div className="gallery-modal-title">
+
+          <span>AHMAD GRAPHICS DESIGN</span>
+
+          <h2>{selectedSubcategory}</h2>
+
+          <p>
+            Explore my creative design collection
+          </p>
+<div className="gallery-count-badge">
+  <span>
+   {selectedImages.length}
+  </span>
+  <small>TOTAL DESIGNS</small>
+</div>
+        </div>
+
+        <button
+          type="button"
+          className="gallery-modal-close"
+          onClick={() => {
+            setSelectedSubcategory(null)
+            setSelectedCategoryId(null)
+          }}
+          aria-label="Close Gallery"
+        >
+          ×
+        </button>
+
+      </div>
+
+      {/* GALLERY CONTENT */}
+<div className="gallery-modal-content">
+
+  {selectedImages.length > 0 ? (
+
+    <div className="design-gallery-grid">
+
+      
+{selectedImages.map((image, index) => (
+
+  <div
+    className="design-gallery-item"
+    key={image}
+    onClick={() => {
+      setCurrentImageIndex(index)
+      setSelectedImage(image)
+    }}
+  >
+
+    <div className="design-gallery-image">
+      <img
+        src={image}
+        alt={`${selectedSubcategory} ${index + 1}`}
+        loading="lazy"
+      />
+    </div>
+
+    <div className="design-gallery-info">
+      <span className="design-number">
+        DESIGN {String(index + 1).padStart(2, '0')}
+      </span>
+
+      <p>{selectedSubcategory}</p>
+    </div>
+
+  </div>
+
+))}
+
+
+    </div>
+
+  ) : (
+
+    <div className="gallery-empty-state">
+
+      <div className="gallery-empty-icon">
+        <span>✦</span>
+      </div>
+
+      <h3>Design Collection</h3>
+
+      <p>
+        এই ক্যাটাগরিতে এখনো কোনো ডিজাইন যোগ করা হয়নি।
+      </p>
+
+      <span>
+        নতুন ডিজাইন যোগ হলে এখানে দেখা যাবে।
+      </span>
+
+    </div>
+
+  )}
+
+</div>
+      {/* GALLERY FOOTER */}
+      <div className="gallery-modal-footer">
+        <span>CREATED WITH PASSION</span>
+        <span>AHMAD GRAPHICS DESIGN © 2026</span>
+      </div>
+
+    </div>
+
+  </div>
+)}
 
 
 {/* IMAGE LIGHTBOX */}
@@ -541,34 +812,45 @@ useEffect(() => {
       ×
     </button>
 
+    {/* PREVIOUS IMAGE */}
     <button
       className="lightbox-nav lightbox-prev"
       onClick={(e) => {
         e.stopPropagation()
-        const newIndex =
-          (currentImageIndex - 1 + portfolioImages.length) %
-          portfolioImages.length
-        setCurrentImageIndex(newIndex)
-        setSelectedImage(portfolioImages[newIndex])
+
+        if (selectedImages.length === 0) return
+
+const newIndex =
+  (currentImageIndex - 1 + selectedImages.length) %
+  selectedImages.length
+
+setCurrentImageIndex(newIndex)
+setSelectedImage(selectedImages[newIndex])
       }}
     >
       ‹
     </button>
 
+    {/* SELECTED IMAGE */}
     <img
       src={selectedImage}
       alt="Full Size Design"
       onClick={(e) => e.stopPropagation()}
     />
 
+    {/* NEXT IMAGE */}
     <button
       className="lightbox-nav lightbox-next"
       onClick={(e) => {
         e.stopPropagation()
-        const newIndex =
-          (currentImageIndex + 1) % portfolioImages.length
-        setCurrentImageIndex(newIndex)
-        setSelectedImage(portfolioImages[newIndex])
+
+        if (selectedImages.length === 0) return
+
+const newIndex =
+  (currentImageIndex + 1) % selectedImages.length
+
+setCurrentImageIndex(newIndex)
+setSelectedImage(selectedImages[newIndex])
       }}
     >
       ›
